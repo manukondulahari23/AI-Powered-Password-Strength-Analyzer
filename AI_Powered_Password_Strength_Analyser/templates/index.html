@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Powered Password Strength Analyser</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand-mark">🔐</div>
+      <div>
+        <p class="eyebrow">PERSONAL SECURITY TOOL</p>
+        <h1>Password Strength Analyser</h1>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="tag">SMART • PRIVATE • SIMPLE</p>
+      <h2>Build stronger passwords.<br><span>Protect your digital life.</span></h2>
+      <p class="intro">Check password strength and get practical suggestions to improve it.</p>
+    </section>
+
+    <section class="analyser-card" aria-labelledby="analyser-title">
+      <h3 id="analyser-title">Test your password</h3>
+      <p class="muted">Your password is analysed in this app and is never saved.</p>
+
+      <label for="password">Enter a password</label>
+      <div class="password-field">
+        <input id="password" type="password" maxlength="256" placeholder="Type a password to analyse" autocomplete="new-password">
+        <button id="togglePassword" class="show-btn" type="button" aria-label="Show password">Show</button>
+      </div>
+
+      <div class="meter" aria-label="Password strength meter">
+        <div id="meterFill" class="meter-fill"></div>
+      </div>
+      <div class="result-row">
+        <span id="strengthLabel" class="strength-label">Not analysed</span>
+        <span id="scoreLabel" class="muted">0 / 6</span>
+      </div>
+
+      <button id="analyseButton" class="primary-btn" type="button">Analyse password</button>
+      <div id="feedback" class="feedback" aria-live="polite">
+        <p class="muted">Your improvement tips will appear here.</p>
+      </div>
+    </section>
+
+    <section class="privacy-note">
+      <span>🛡️</span>
+      <p><strong>Privacy first:</strong> This project does not store the password you type. Only the strength score and label are recorded locally for demonstration.</p>
+    </section>
+
+    <footer>Built with Python, Flask, HTML, CSS, JavaScript and SQLite.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
